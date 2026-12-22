@@ -26,35 +26,34 @@
 		}
 	},
 	"engines": {
-		"node": ">=22"
+		"node": ">=26"
 	},
-	"packageManager": "npm@12.0.2",
+	"packageManager": "npm@11.21.3",
 	"dependencies": {
 		"clsx": "^2.1.1",
-		"geist": "^1.7.2",
-		"motion": "^13.2.0",
-		"next": "16.3.4",
+		"geist": "^1.10.0",
+		"motion": "^13.5.1",
+		"next": "16.5.3",
 		"next-themes": "^0.4.6",
-		"react": "^19.2.8",
-		"react-dom": "^19.2.8",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"rough-notation": "^0.5.1",
-		"tailwind-merge": "^3.6.0",
+		"tailwind-merge": "^3.7.3",
 		"tailwindcss-animate": "^1.0.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.12",
-		"@commitlint/cli": "^21.2.2",
-		"@commitlint/config-conventional": "^21.2.2",
-		"@tailwindcss/postcss": "^4.3.3",
-		"@tailwindcss/typography": "^0.5.20",
-		"@types/node": "^26.4.1",
-		"@types/react": "^19.2.18",
-		"@types/react-dom": "^19.2.7",
-		"globals": "^17.12.0",
+		"@biomejs/biome": "^2.6.11",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"globals": "^17.15.1",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.5.0",
-		"postcss": "^8.5.28",
+		"lint-staged": "^17.7.1",
+		"postcss": "^8.5.35",
 		"tailwindcss": "^4.3.3",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }
