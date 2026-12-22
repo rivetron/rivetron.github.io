@@ -1,19 +1,30 @@
 import "./globals.css";
 
-import type { Metadata } from "next";
-
 import { GeistPixelSquare } from "geist/font/pixel";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Geist_Mono, Manrope } from "next/font/google";
 
+import { Reveal } from "@/components/animated/Reveal";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+
+import { Footer } from "@/containers/Footer";
+import { Nav } from "@/containers/Nav";
 
 import { DATA } from "@/data/data";
 
 import { cx } from "@/utils/tailwind";
 
-const geist = Geist({
+// Same type as tejastn10.com: Manrope for display, DM Sans for text, Geist Mono for labels and
+// code, Geist Pixel Square for the one emphasis phrase per headline
+const manrope = Manrope({
 	subsets: ["latin"],
-	variable: "--font-geist",
+	variable: "--font-manrope",
+	display: "swap",
+});
+
+const dmSans = DM_Sans({
+	subsets: ["latin"],
+	variable: "--font-dm-sans",
 	display: "swap",
 });
 
@@ -22,6 +33,13 @@ const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 	display: "swap",
 });
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#f2eee7" },
+		{ media: "(prefers-color-scheme: dark)", color: "#1c120d" },
+	],
+};
 
 export const metadata: Metadata = {
 	title: {
@@ -61,19 +79,27 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
+			id="top"
 			suppressHydrationWarning
-			className={cx(geist.variable, geistMono.variable, GeistPixelSquare.variable)}
+			className={cx(
+				manrope.variable,
+				dmSans.variable,
+				geistMono.variable,
+				GeistPixelSquare.variable
+			)}
 		>
-			<body
-				className={cx(
-					"min-h-screen font-sans antialiased mx-auto",
-					geist.variable,
-					geistMono.variable,
-					GeistPixelSquare.variable,
-				)}
-			>
+			<head>
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: one static line, no input
+					dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+				/>
+			</head>
+			<body className="antialiased">
 				<ThemeProvider attribute="class" defaultTheme="light">
-					{children}
+					<Nav />
+					<main>{children}</main>
+					<Footer />
+					<Reveal />
 				</ThemeProvider>
 			</body>
 		</html>

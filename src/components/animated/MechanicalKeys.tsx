@@ -207,9 +207,7 @@ export function MechanicalKeys() {
 				))}
 			</div>
 
-			<p className="mt-6 text-center font-pixel text-[9px] uppercase tracking-widest text-gray-400">
-				Click, or press R · T · N
-			</p>
+			<p className="label mt-6 text-center">Click, or press R · T · N</p>
 		</div>
 	);
 }
