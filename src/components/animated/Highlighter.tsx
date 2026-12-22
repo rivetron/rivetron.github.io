@@ -6,13 +6,7 @@ import { useEffect, useRef } from "react";
 import { annotate } from "rough-notation";
 
 type AnnotationAction =
-	| "highlight"
-	| "underline"
-	| "box"
-	| "circle"
-	| "strike-through"
-	| "crossed-off"
-	| "bracket";
+	"highlight" | "underline" | "box" | "circle" | "strike-through" | "crossed-off" | "bracket";
 
 interface HighlighterProps {
 	children: React.ReactNode;
