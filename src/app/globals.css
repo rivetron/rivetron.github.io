@@ -336,7 +336,7 @@ html.js [data-reveal][data-in] {
 	}
 }
 
-/* ─── Rivetron: riveted plate and ticker ──────────────────────── */
+/* ─── Rivetron: drafting sheet and ticker ──────────────────────── */
 @layer components {
 	/* A drawing on a dotted drafting sheet */
 	.fig {
@@ -348,17 +348,6 @@ html.js [data-reveal][data-in] {
 		background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1.3px);
 		background-size: 18px 18px;
 		background-position: center;
-	}
-
-	.rivet {
-		position: absolute;
-		width: 0.625rem;
-		height: 0.625rem;
-		border-radius: 50%;
-		background: radial-gradient(circle at 34% 30%, #e8a260 0%, #ca752b 45%, #7a4419 100%);
-		box-shadow:
-			inset 0 -1px 1.5px rgb(0 0 0 / 0.55),
-			inset 0 1px 1px rgb(255 255 255 / 0.3);
 	}
 
 	.caret {
@@ -422,149 +411,3 @@ html.js [data-reveal][data-in] {
 		transform: translateX(-100%);
 	}
 }
-
-/* ── Mechanical keypad (hero) ────────────────────────────────────────── */
-.keypad-plate {
-	position: relative;
-}
-
-.mech-key {
-	position: relative;
-	border: none;
-	background: transparent;
-	padding: 0;
-	cursor: pointer;
-	-webkit-tap-highlight-color: transparent;
-	outline-offset: 6px;
-}
-
-.mech-key--socketed {
-	position: absolute;
-}
-
-/* Clips the cap to the socket's rim: the boundary stays put while the cap
-   translates inside it, so travel past the bottom edge gets swallowed by
-   the base instead of just floating on top of it. Extended well past the
-   top/sides so the idle float and hover lift are never clipped.
-   The bottom of each polygon traces the keycap art's own silhouette
-   (measured directly from the PNG alpha channel — it's an isometric "V"
-   corner, not a flat line) so the clip boundary follows the same angle
-   as the key's actual edge instead of cutting straight across it. Each
-   of the 3 bottom vertices is chamfered (split into two close points
-   along its adjacent edges) since polygon() has no border-radius — a
-   hard miter there read as an unnaturally sharp corner once clipped. */
-.mech-key__clip {
-	position: absolute;
-	inset: 0;
-	clip-path: polygon(
-		-30% -70%,
-		130% -70%,
-		130% 73%,
-		99% 73%,
-		91.5% 75%,
-		53.5% 97%,
-		46.5% 97%,
-		8.5% 75%,
-		1% 73%,
-		-30% 73%
-	);
-}
-
-.mech-key__clip--wide {
-	clip-path: polygon(
-		-30% -70%,
-		130% -70%,
-		130% 82%,
-		99% 82%,
-		91.7% 84.25%,
-		73.3% 96.75%,
-		66.7% 96.72%,
-		8.3% 56.28%,
-		1% 54%,
-		-30% 54%
-	);
-}
-
-/* recolor the purple keycap renders to the amber/orange brand palette */
-.mech-key__cap {
-	position: relative;
-	display: block;
-	width: 100%;
-	height: 100%;
-	container-type: inline-size;
-	transform-origin: 50% 85%;
-	transition: transform 0.1s cubic-bezier(0.2, 0, 0.2, 1);
-	filter: hue-rotate(123deg) saturate(1.25) brightness(1.08)
-		drop-shadow(0 10px 12px rgba(124, 58, 10, 0.35));
-}
-
-.mech-key__img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	pointer-events: none;
-}
-
-/* letter engraved on the keycap's top face — skewed to sit flat on the
-   isometric top instead of floating flush with the screen */
-.mech-key__label {
-	position: absolute;
-	top: 30%;
-	left: 50%;
-	transform: translate(-50%, -50%) rotate(30deg) skewX(-30deg) scaleY(0.86);
-	font-family: var(--font-geist-pixel-square), "Geist Pixel Square", monospace;
-	font-weight: 700;
-	font-size: 20cqw;
-	color: #fff;
-	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
-	pointer-events: none;
-	user-select: none;
-}
-
-.mech-key__label--dark {
-	color: #2a2a2a;
-	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
-}
-
-/* the wide key stays white/cream instead of amber */
-.mech-key__cap--light {
-	filter: grayscale(1) brightness(1.65) contrast(0.88)
-		drop-shadow(0 10px 12px rgba(124, 58, 10, 0.22));
-}
-
-.mech-key__well {
-	position: absolute;
-	left: 50%;
-	bottom: 4%;
-	width: 76%;
-	height: 16%;
-	transform: translateX(-50%);
-	border-radius: 999px;
-	background: radial-gradient(ellipse at center, rgba(124, 58, 10, 0.32), transparent 72%);
-	opacity: 0;
-	transition:
-		opacity 0.1s ease,
-		transform 0.1s ease;
-}
-
-.mech-key:hover .mech-key__cap {
-	transform: translateY(-4%);
-}
-
-.mech-key:hover .mech-key__well {
-	opacity: 0.6;
-}
-
-/* pressed: translate only, no scale — the cap just travels straight down
-   into its socket, the same way the reference does it. Scaling it down
-   too reads as the key shrinking rather than being pressed */
-.mech-key[data-pressed="true"] .mech-key__cap {
-	transform: translateY(24%);
-}
-
-.mech-key[data-pressed="true"] .mech-key__well {
-	opacity: 1;
-	transform: translateX(-50%) scale(0.85);
-}
-
