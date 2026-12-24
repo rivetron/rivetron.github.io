@@ -3,7 +3,7 @@ import { DATA } from "@/data/data";
 
 export function Brand() {
 	return (
-		<a href="#top" className="group flex items-center gap-2.5 justify-self-start">
+		<a href="#top" className="group flex items-center gap-2.5">
 			<Image
 				src="/logo.svg"
 				alt=""

@@ -8,7 +8,7 @@ import { Reveal } from "@/components/animated/Reveal";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 import { Footer } from "@/containers/Footer";
-import { Nav } from "@/containers/Nav";
+import { Header } from "@/containers/Header";
 
 import { DATA } from "@/data/data";
 
@@ -96,7 +96,7 @@ export default function RootLayout({
 			</head>
 			<body className="antialiased">
 				<ThemeProvider attribute="class" defaultTheme="light">
-					<Nav />
+					<Header />
 					<main>{children}</main>
 					<Footer />
 					<Reveal />

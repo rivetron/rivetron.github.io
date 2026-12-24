@@ -110,7 +110,7 @@ export default function Home() {
 			</div>
 
 			{/* ── Roles ── */}
-			<section id="contribute" className="page scroll-mt-16 py-[clamp(4rem,9vw,8rem)]">
+			<section id="contribute" className="page py-[clamp(4rem,9vw,8rem)]">
 				<SectionHead kicker="01 / Community" aside="Four ways in" title="Join the *movement.*" />
 				<ul data-reveal className="mt-[clamp(1.75rem,4vw,2.75rem)] border-t border-border">
 					{ROLES.map((role) => (
