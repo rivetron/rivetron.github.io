@@ -1,7 +1,7 @@
 import { Headline } from "@/components/animated/Headline";
-import { MechanicalKeys } from "@/components/animated/MechanicalKeys";
 import { Arrow } from "@/components/icons/Arrow";
 import { BookIcon, CodeIcon, GlobeIcon, ToolsIcon } from "@/components/icons/Icons";
+import { Hero } from "@/containers/Hero";
 import { DATA } from "@/data/data";
 
 const ROLES = [
@@ -65,8 +65,6 @@ const STATS = [
 	{ value: "0", label: "Barriers" },
 ];
 
-const RIVETS = ["top-4 left-4", "top-4 right-4", "bottom-4 left-4", "bottom-4 right-4"];
-
 function SectionHead({ kicker, aside, title }: { kicker: string; aside: string; title: string }) {
 	return (
 		<>
@@ -85,42 +83,10 @@ function SectionHead({ kicker, aside, title }: { kicker: string; aside: string; 
 export default function Home() {
 	return (
 		<>
-			{/* ── Hero: the line, then the keypad on a riveted plate ── */}
-			<section className="page pt-[clamp(7rem,12vw,10rem)]">
-				<p className="label text-center">{DATA.subtitle} · Riveted together</p>
-				<Headline
-					as="h1"
-					text="Build deeper. *Impact stronger.*"
-					immediate
-					className="mx-auto mt-[clamp(1.25rem,3.5vw,2.75rem)] max-w-[13ch] text-center text-[clamp(3rem,11vw,10rem)]"
-				/>
-				<p className="lead mx-auto mt-[clamp(1.5rem,3.5vw,2.5rem)] max-w-[30em] text-center text-muted-foreground">
-					Rivetron crafts open-source tools and systems built to hold — every layer riveted into
-					place for developers and businesses.
-				</p>
-				<div className="mt-9 flex flex-wrap justify-center gap-3">
-					<a href="#projects" className="pill">
-						Explore projects
-						<span className="disc">
-							<Arrow direction="down" />
-						</span>
-					</a>
-					<a href="#contribute" className="pill ghost">
-						Contribute
-						<span className="disc">
-							<Arrow direction="down" />
-						</span>
-					</a>
-				</div>
+			<Hero />
 
-				<div className="fig mt-[clamp(2.5rem,6vw,4.5rem)] px-6 py-[clamp(3rem,6vw,5rem)]">
-					{RIVETS.map((position) => (
-						<span key={position} aria-hidden="true" className={`rivet ${position}`} />
-					))}
-					<MechanicalKeys />
-				</div>
-
-				<dl data-reveal className="mt-3 grid grid-cols-3 gap-3">
+			<section aria-label="At a glance" className="page pt-3">
+				<dl data-reveal className="grid grid-cols-3 gap-3">
 					{STATS.map((stat) => (
 						<div
 							key={stat.label}
